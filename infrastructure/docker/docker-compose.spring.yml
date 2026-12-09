@@ -22,6 +22,8 @@ services:
       AUTH_SERVICE_URL: http://auth-service:8000
       ORCHESTRATOR_URL: http://orchestrator-service:8000
       EUREKA_URL: http://eureka-server:8761/eureka/
+      # Dashboard links are opened on the Mac; discovery keeps the container IP.
+      EUREKA_INSTANCE_STATUS_PAGE_URL: http://localhost:8087/actuator/health
     ports: ["127.0.0.1:8087:8087"]
     mem_limit: 448m
     cpus: 1.0
@@ -44,6 +46,8 @@ services:
       DATABASE_PASSWORD: ${DEPLOYMENT_DB_PASSWORD:?Required}
       AUTH_SERVICE_URL: http://auth-service:8000
       EUREKA_URL: http://eureka-server:8761/eureka/
+      # Change only the dashboard link, not the address used between services.
+      EUREKA_INSTANCE_STATUS_PAGE_URL: http://localhost:8088/actuator/health
       KUBECONFIG: /app/kubeconfig/config
       DEPLOYMENT_WRITES: ${JAVA_DEPLOYMENT_WRITES:-false}
     ports: ["127.0.0.1:8088:8088"]
